@@ -285,7 +285,7 @@ const mealWord = () => { const h = hourNow(); return h < 11 ? '아침' : h < 17 
 const ITEM = {
   condition:{label:'컨디션', poses:['nod','shake'], q:() => '오늘 몸은 괜찮아요?', yes:'괜찮아요', no:'좀 힘들어요'},
   arm:      {label:'밤잠', poses:['arm'],   q:() => '어젯밤 잘 잤어요?', exercise:true},
-  meal:     {label:'식사',   poses:['circle'], q:() => mealWord()+' 먹었어요?', yes:'식사했어요', no:'아직이에요'},
+  meal:     {label:'식사',   poses:['circle'], q:() => '식사하셨어요?', yes:'식사했어요', no:'아직이에요'},
   med:      {label:'약',     poses:['ok'],     q:() => '약 먹었어요?', yes:'약 먹었어요', no:'아직이에요'},
   sleep:    {label:'잠자리', poses:['cheek'],  q:() => '이제 잘 거예요?', yes:'잘게요', no:'아직이에요'},
   pain:     {label:'아픈 곳', poses:['head']},
