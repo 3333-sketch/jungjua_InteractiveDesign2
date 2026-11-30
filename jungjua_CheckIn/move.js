@@ -915,6 +915,8 @@ function bmToggle(part){ if (BM.closing) return; const i = BM.sel.indexOf(part);
 $('bodyMap').addEventListener('click', e => { const p = e.target.closest('.bp'); if (p) bmToggle(p.getAttribute('data-part')); });
 $('bodyMap').addEventListener('keydown', e => { const p = e.target.closest('.bp'); if (p && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); bmToggle(p.getAttribute('data-part')); } });
 $('bmDone').onclick = () => { if (!BM.sel.length) return; BM.closing = true; today[OWNER].pain = BM.sel.slice(); showSent('pain', 'yes', {parts:BM.sel.slice()}); };
+/* 아픈 곳이 없으면: 몸 그림에서 바로 '안 아파요'로 대답 */
+$('bmNone').onclick = () => { if (BM.closing) return; BM.closing = true; BM.sel = []; REC.cancel(); REC.pain = null; today[OWNER].pain = []; showSent('pain', 'no', {parts:[]}); };
 $('bmCancel').onclick = () => { BM.sel = []; REC.cancel(); REC.pain = null; go('home'); };
 
 /* ---------- sent ---------- */
@@ -1346,8 +1348,9 @@ const NOD_GAP = 1000;  /* 움직임 사이가 1초 넘게 끊기면 처음부터
    - 끄덕: 눈(과 귀)에 비해 코가 아래로 내려갔다 올라오는 것 (고개를 숙였다 드는 회전)
    - 도리: 눈(과 귀) 가운데에서 코가 좌우로 벗어나는 것 (고개를 돌리는 회전)
    크기는 정면일 때 눈 사이 = 1. 카메라 점 떨림보다 훨씬 커야 세요 */
-const NOD_THR = {q:.22, r:.3, w:.25, v:.4};
+const NOD_THR = {q:.22, r:.3, w:.15, v:.24};  /* 도리도리(w·v)는 눈 사이의 15%로 낮춰서 가볍게 저어도 돼요 */
 const NOD_MINPX = 3.5;  /* 아무리 멀리 있어도 이만큼(px)은 움직여야 해요 */
+const NOD_MINPX_H = 2;  /* 도리도리용 */
 let NOD_LAST = 0, NOD_RESET_T = 0;
 function revTimes(vals, ts, thr){
   /* 기준보다 크게 움직인 것만 세고, 방향이 바뀐 시각들을 돌려줘요 */
@@ -1384,7 +1387,8 @@ function nodShake(now, B){
   const earOK = NOSE.filter(p => p.rp !== null).length > NOSE.length*.8;
   const T = NOSE.map(p => p.t), sig = k => sm(NOSE.map(p => p[k+'p'] === null ? (p.qp*0) : p[k+'p']/norm[k]));
   const S = {q:sig('q'), w:sig('w'), r:earOK ? sig('r') : sig('q').map(() => 0), v:earOK ? sig('v') : sig('w').map(() => 0)};
-  const thr = k => Math.max(NOD_THR[k], NOD_MINPX/norm[k]);
+  /* 화면이 200px이라 얼굴이 작게 잡혀요. 도리도리는 최소 움직임도 2px로 낮춰야 실제로 15%가 돼요 */
+  const thr = k => Math.max(NOD_THR[k], (k === 'w' || k === 'v' ? NOD_MINPX_H : NOD_MINPX)/norm[k]);
   const R = {}; Object.keys(S).forEach(k => R[k] = runInfo(revTimes(S[k], T, thr(k)), now));
   const best = (a, b) => R[a].n >= R[b].n ? R[a] : R[b];
   const V = best('q','r'), H = best('w','v');

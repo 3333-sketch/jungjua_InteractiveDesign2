@@ -443,7 +443,11 @@ nav.bnav{max-width:var(--appw)}
 .bm-acts{position:sticky;bottom:0;background:#fff;padding:12px 0 4px;display:flex;flex-direction:column;gap:10px;z-index:2}
 .bm-acts .btn{min-height:80px;font-size:26px}
 #bmHint:disabled{opacity:1;background:#F2F4F6;color:#4E5968;cursor:default}
-#bmCancel{min-height:64px;font-size:22px;background:transparent;color:#4E5968}
+#bmCancel{min-height:64px;font-size:22px;background:#F2F4F6;color:#4E5968}
+/* 취소 옆 안 아파요 */
+.bm-row{display:flex;gap:10px}
+.bm-row .btn{flex:1}
+#bmNone{min-height:64px;font-size:22px;background:var(--teal);color:var(--teal-d)}
 /* 잠자리: 카메라 화면만 어두워지고 달이 떠요 */
 .result.ar .camnight{position:absolute;inset:0;background:rgba(12,16,28,0);transition:background 2.5s ease;pointer-events:none}
 .result.ar .camnight.on{background:rgba(12,16,28,.6)}
@@ -657,7 +661,10 @@ nav.bnav{max-width:var(--appw)}
     <div class="bm-acts">
       <button class="btn" type="button" id="bmHint" disabled>아픈 곳을 눌러 주세요</button>
       <button class="btn primary" type="button" id="bmDone" style="display:none">완료</button>
-      <button class="btn" type="button" id="bmCancel">취소</button>
+      <div class="bm-row">
+        <button class="btn" type="button" id="bmCancel">취소</button>
+        <button class="btn" type="button" id="bmNone">안 아파요</button>
+      </div>
     </div>
   </section>
 
