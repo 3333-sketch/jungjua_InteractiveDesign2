@@ -274,7 +274,7 @@ const POSE = {
   arm:   {name:'팔 위로 들어 만세', guide:'잘 잤으면 두 팔을 위로 올리고 4초 기다려요', cls:'팔위로'},
   circle:{name:'양손 모아 내밀기', guide:'두 손등이 보이게 모아 앞으로 내밀어요', rec:true, cls:'동그라미'},
   ok:    {name:'OK 사인',      guide:'한 손으로 OK나 O 모양을 만들어 얼굴 옆에 들어요', rec:true, cls:'OK'},
-  cheek: {name:'두 손 모아 볼에 대기', guide:'두 손을 모아 볼에 대요', rec:true, cls:'볼에손'},
+  cheek: {name:'손 볼에 대기', guide:'두 손을 모아 볼에 대요', rec:true, cls:'볼에손'},
   chest: {name:'가슴에 두 손',  guide:'두 손을 가슴에 얹어요', rec:true, cls:'가슴에손'},
   wave:  {name:'양손 흔들기',   guide:'두 손을 좌우로 흔들어요', cls:'손흔들기'}
 };
@@ -1130,7 +1130,7 @@ function renderSettings(){
     const noPose = id === 'pain';  /* 아픈 곳은 포즈 없이 몸 그림으로 바로 */
     const poses = noPose ? '' : it.poses.map(k => (it.poses.length > 1 ? '<span class="small pdesc">'+(k === 'nod' ? '괜찮아요' : '좀 힘들어요')+'</span>' : '')+
       '<label class="sr" for="nm-'+k+'">포즈 이름</label><input type="text" id="nm-'+k+'" data-name="'+k+'" value="'+esc(POSE[k].name)+'">').join('');
-    return '<div class="prow"><div class="head">'+itemIcon(id)+'<span style="display:flex;flex-direction:column"><span class="label">'+esc(it.label)+(it.custom ? ' <span class="tag ok">추가한 포즈</span>' : '')+'</span><span class="small">'+esc(noPose ? '누르면 몸 그림이 바로 열려요' : it.custom ? NAME[other(OWNER)]+' 화면에 "'+it.label+'"가 떠요' : POSE[it.poses[0]].guide)+'</span></span></div>'+poses+
+    return '<div class="prow"><div class="head">'+itemIcon(id)+'<span style="display:flex;flex-direction:column"><span class="label">'+esc(it.label)+(it.custom ? ' <span class="tag ok">추가한 포즈</span>' : '')+'</span><span class="small">'+esc(noPose ? '누르면 몸 그림이 바로 열려요' : it.custom ? NAME[other(OWNER)]+' 화면에 "'+it.label+'"가 떠요' : (it.poses[0] === 'cheek' ? '두 손 모아, 혹은 한 손 볼에 대기' : POSE[it.poses[0]].guide))+  /* 설정에서만 한 손도 된다고 알려요 */'</span></span></div>'+poses+
       '<div class="acts"'+(noPose ? ' style="grid-template-columns:1fr"' : '')+'>'+(noPose ? '' : '<button class="btn" type="button" data-try="'+id+'">수정</button>')+'<button class="btn del" type="button" data-del="'+id+'">삭제</button></div></div>';
   }).join('') +
   /* 포즈 추가는 할머니가 헷갈리지 않게 뺐어요 */
